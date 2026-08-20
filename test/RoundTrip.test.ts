@@ -92,6 +92,8 @@ async function dataEqualRoundTrip(filePath: string) {
   expect(reloaded.header.killCount).toEqual(original.header.killCount)
   expect(reloaded.header.claimableBanners).toEqual(original.header.claimableBanners)
   expect(reloaded.header.teamSpawns).toEqual(original.header.teamSpawns)
+  expect(reloaded.header.moreLightningSeed).toBe(original.header.moreLightningSeed)
+  expect(reloaded.header.noLightningSeed).toBe(original.header.noLightningSeed)
   expect(reloaded.header.worldManifestData).toBe(original.header.worldManifestData)
   expect(reloaded.header.moondialCooldown).toBe(original.header.moondialCooldown)
 
@@ -141,4 +143,22 @@ describe.skipIf(allWorlds.length === 0)('Round-trip: data-equal', () => {
       await dataEqualRoundTrip(filePath)
     },
   )
+})
+
+test('version 325 lightning seed flags round-trip', async () => {
+  const fixturePath = join(worldFilesDir, 'v1.4.5.5.wld')
+  const inputBuffer = await fileLoader(fixturePath)
+  const world = (await new FileReader().loadBuffer(inputBuffer)).parse()
+
+  world.fileFormatHeader.version = 325
+  world.header.moreLightningSeed = true
+  world.header.noLightningSeed = true
+
+  const savedBuffer = new FileSaver().save(world)
+  const reloaded = (await new FileReader().loadBuffer(savedBuffer)).parse()
+
+  expect(reloaded.fileFormatHeader.version).toBe(325)
+  expect(reloaded.header.moreLightningSeed).toBe(true)
+  expect(reloaded.header.noLightningSeed).toBe(true)
+  expect(reloaded.header.worldManifestData).toBe(world.header.worldManifestData)
 })
