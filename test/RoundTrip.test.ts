@@ -145,19 +145,19 @@ describe.skipIf(allWorlds.length === 0)('Round-trip: data-equal', () => {
   )
 })
 
-test('version 325 lightning seed flags round-trip', async () => {
+test('version 326 lightning seed flags round-trip', async () => {
   const fixturePath = join(worldFilesDir, 'v1.4.5.5.wld')
   const inputBuffer = await fileLoader(fixturePath)
   const world = (await new FileReader().loadBuffer(inputBuffer)).parse()
 
-  world.fileFormatHeader.version = 325
+  world.fileFormatHeader.version = 326
   world.header.moreLightningSeed = true
   world.header.noLightningSeed = true
 
   const savedBuffer = new FileSaver().save(world)
   const reloaded = (await new FileReader().loadBuffer(savedBuffer)).parse()
 
-  expect(reloaded.fileFormatHeader.version).toBe(325)
+  expect(reloaded.fileFormatHeader.version).toBe(326)
   expect(reloaded.header.moreLightningSeed).toBe(true)
   expect(reloaded.header.noLightningSeed).toBe(true)
   expect(reloaded.header.worldManifestData).toBe(world.header.worldManifestData)
