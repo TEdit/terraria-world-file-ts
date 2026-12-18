@@ -190,6 +190,7 @@ export class HeaderData {
   public dualDungeonsSeed!: boolean
   public moreLightningSeed!: boolean
   public noLightningSeed!: boolean
+  public noSpidersSeed!: boolean
   public worldManifestData!: string
   public claimableBanners!: number[]
 }
@@ -416,6 +417,7 @@ export default class HeaderIO implements Section.IODefinition<HeaderData> {
     data.dualDungeonsSeed = world.version >= 304 && reader.readBoolean()
     data.moreLightningSeed = world.version >= 323 && reader.readBoolean()
     data.noLightningSeed = world.version >= 323 && reader.readBoolean()
+    data.noSpidersSeed = world.version >= 328 && reader.readBoolean()
 
     if (world.version >= 299 && world.version < 313) {
       reader.skipBytes(4) // deprecated uint32
@@ -692,6 +694,9 @@ export default class HeaderIO implements Section.IODefinition<HeaderData> {
     if (world.version >= 323) {
       saver.saveBoolean(data.moreLightningSeed)
       saver.saveBoolean(data.noLightningSeed)
+    }
+    if (world.version >= 328) {
+      saver.saveBoolean(data.noSpidersSeed)
     }
     if (world.version >= 299 && world.version < 313) {
       saver.saveUInt32(0) // deprecated

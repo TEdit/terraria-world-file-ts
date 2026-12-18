@@ -9,7 +9,7 @@
 
 Terraria world file parser written in typescript
 
-\- supports maps from 1.3.5.3 to 1.4.5.8
+\- supports maps from 1.3.5.3 to 1.4.6.2
 
 Feel free to contribute 🌳
 
